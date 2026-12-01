@@ -1,0 +1,93 @@
+{
+  "timestamp": "2026-12-01 17:31:23",
+  "total_positions": 8,
+  "correct": 8,
+  "errors": 0,
+  "accuracy": 1.0,
+  "macro_f1": 1.0,
+  "weighted_f1": 1.0,
+  "per_class": [
+    {
+      "class_id": "bota",
+      "class_name": "Bota",
+      "support": 1,
+      "predicted_count": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "class_id": "casco",
+      "class_name": "Casco",
+      "support": 2,
+      "predicted_count": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "class_id": "chaleco",
+      "class_name": "Chaleco",
+      "support": 1,
+      "predicted_count": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "class_id": "guante",
+      "class_name": "Guante",
+      "support": 1,
+      "predicted_count": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "class_id": "empty",
+      "class_name": "Vacío",
+      "support": 3,
+      "predicted_count": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  ],
+  "confusion_matrix": [
+    [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      2,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      3
+    ]
+  ]
+}

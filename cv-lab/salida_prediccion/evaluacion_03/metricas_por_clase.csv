@@ -1,0 +1,6 @@
+﻿class_id,class_name,support,predicted_count,precision,recall,f1
+bota,Bota,1,1,1.0,1.0,1.0
+casco,Casco,2,2,1.0,1.0,1.0
+chaleco,Chaleco,1,1,1.0,1.0,1.0
+guante,Guante,1,1,1.0,1.0,1.0
+empty,Vacío,3,3,1.0,1.0,1.0

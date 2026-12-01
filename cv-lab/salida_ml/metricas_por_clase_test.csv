@@ -1,0 +1,5 @@
+﻿class_id,support,predicted_count,precision,recall,f1
+bota,3,3,1.0,1.0,1.0
+casco,4,4,1.0,1.0,1.0
+chaleco,3,4,0.75,1.0,0.8571
+guante,3,2,1.0,0.6667,0.8

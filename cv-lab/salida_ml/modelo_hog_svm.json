@@ -1,0 +1,44 @@
+{
+  "model": "HOG + SVM C-SVC lineal",
+  "classes": [
+    "bota",
+    "casco",
+    "chaleco",
+    "guante"
+  ],
+  "label_to_index": {
+    "bota": 0,
+    "casco": 1,
+    "chaleco": 2,
+    "guante": 3
+  },
+  "hog": {
+    "window": [
+      64,
+      64
+    ],
+    "block": [
+      32,
+      32
+    ],
+    "stride": [
+      16,
+      16
+    ],
+    "cell": [
+      16,
+      16
+    ],
+    "orientation_bins": 9,
+    "input": "escala de grises"
+  },
+  "preprocessing": {
+    "blur_ksize": 5,
+    "clahe": true
+  },
+  "svm": {
+    "kernel": "LINEAR",
+    "C": 1.0
+  },
+  "train_samples_augmented": 880
+}

@@ -1,0 +1,32 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<title>Evaluación HOG + SVM · EPP</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;background:#f4f7f5;color:#17241e;margin:0;padding:24px}
+main{max-width:960px;margin:auto}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.card,section{background:#fff;border:1px solid #d6e0da;border-radius:12px;padding:16px}
+.card .v{font-size:28px;font-weight:800;color:#1b5e43}
+section{margin-top:16px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid #e1e9e4;padding:9px;text-align:center}
+th:first-child,td:first-child{text-align:left}
+.err-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.err{border:1px solid #d6e0da;border-radius:10px;padding:8px;text-align:center}
+.err img{width:100%;height:120px;object-fit:contain;background:#f2f5f3}
+</style></head><body><main>
+<h1>Evaluación HOG + SVM lineal (4 clases EPP)</h1>
+<p>Train: 40 imágenes (880 muestras con aumento) | Test: 13 imágenes</p>
+<div class="cards">
+  <div class="card"><div>Accuracy (test)</div><div class="v">92.3%</div></div>
+  <div class="card"><div>Correctas</div><div class="v">12/13</div></div>
+  <div class="card"><div>F1 macro</div><div class="v">91.4%</div></div>
+  <div class="card"><div>Errores</div><div class="v">1</div></div>
+</div>
+<section><h2>Métricas por clase (test)</h2>
+<table><thead><tr><th>Clase</th><th>Soporte</th><th>Precisión</th><th>Recall</th><th>F1</th></tr></thead>
+<tbody><tr><td><strong>Bota</strong></td><td>3</td><td>100.0%</td><td>100.0%</td><td><strong>100.0%</strong></td></tr><tr><td><strong>Casco</strong></td><td>4</td><td>100.0%</td><td>100.0%</td><td><strong>100.0%</strong></td></tr><tr><td><strong>Chaleco</strong></td><td>3</td><td>75.0%</td><td>100.0%</td><td><strong>85.7%</strong></td></tr><tr><td><strong>Guante</strong></td><td>3</td><td>100.0%</td><td>66.7%</td><td><strong>80.0%</strong></td></tr></tbody></table></section>
+<section><h2>Matriz de confusión (Real ↓ / Predicha →)</h2>
+<table><thead><tr><th>Real \ Predicha</th><th>Bota</th><th>Casco</th><th>Chaleco</th><th>Guante</th><th>Total</th></tr></thead>
+<tbody><tr><th>Bota</th><td style='background:rgba(27,94,67,0.60);font-weight:700'>3</td><td style='background:rgba(27,94,67,0.08);font-weight:700'>0</td><td style='background:rgba(27,94,67,0.08);font-weight:700'>0</td><td style='background:rgba(27,94,67,0.08);font-weight:700'>0</td><td>3</td></tr><tr><th>Casco</th><td style='background:rgba(27,94,67,0.08);font-weight:700'>0</td><td style='background:rgba(27,94,67,0.78);font-weight:700'>4</td><td style='background:rgba(27,94,67,0.08);font-weight:700'>0</td><td style='background:rgba(27,94,67,0.08);font-weight:700'>0</td><td>4</td></tr><tr><th>Chaleco</th><td style='background:rgba(27,94,67,0.08);font-weight:700'>0</td><td style='background:rgba(27,94,67,0.08);font-weight:700'>0</td><td style='background:rgba(27,94,67,0.60);font-weight:700'>3</td><td style='background:rgba(27,94,67,0.08);font-weight:700'>0</td><td>3</td></tr><tr><th>Guante</th><td style='background:rgba(27,94,67,0.08);font-weight:700'>0</td><td style='background:rgba(27,94,67,0.08);font-weight:700'>0</td><td style='background:rgba(27,94,67,0.26);font-weight:700'>1</td><td style='background:rgba(27,94,67,0.43);font-weight:700'>2</td><td>3</td></tr></tbody></table></section>
+<section><h2>Errores observados en test</h2><div class='err-grid'><div class='err'><img src='../../dataset/test/guante/captura_test_02_slot_02.png' alt='error'><div>Guante → <b>Chaleco</b></div><small>captura_test_02_slot_02.png</small></div></div></section>
+</main></body></html>

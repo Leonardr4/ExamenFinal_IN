@@ -1,0 +1,4 @@
+﻿capture_id,source_image,slot,row,column,real_class,predicted_class,correct,crop_path
+prueba1,G:\MathiusDigital\Escritorio\powerbi\EXAFINALCURSO\capturas\evaluar\prueba1.jpeg,1,1,1,casco,chaleco,False,G:\MathiusDigital\Escritorio\powerbi\EXAFINALCURSO\cv-lab\salida_prediccion\evaluacion_01\recortes_predichos\prueba1_slot_01.png
+prueba1,G:\MathiusDigital\Escritorio\powerbi\EXAFINALCURSO\capturas\evaluar\prueba1.jpeg,7,2,3,bota,casco,False,G:\MathiusDigital\Escritorio\powerbi\EXAFINALCURSO\cv-lab\salida_prediccion\evaluacion_01\recortes_predichos\prueba1_slot_07.png
+prueba1,G:\MathiusDigital\Escritorio\powerbi\EXAFINALCURSO\capturas\evaluar\prueba1.jpeg,8,2,4,chaleco,bota,False,G:\MathiusDigital\Escritorio\powerbi\EXAFINALCURSO\cv-lab\salida_prediccion\evaluacion_01\recortes_predichos\prueba1_slot_08.png

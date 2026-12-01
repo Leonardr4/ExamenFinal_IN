@@ -1,0 +1,5 @@
+﻿real_class,pred_bota,pred_casco,pred_chaleco,pred_guante
+bota,0,1,0,0
+casco,0,1,1,0
+chaleco,1,0,0,0
+guante,0,0,0,1

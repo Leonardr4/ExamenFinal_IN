@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generador Matriz 2×4 EPP | Examen Final BI</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge" aria-hidden="true">2×4</div>
+      <div>
+        <p class="eyebrow">INTELIGENCIA DE NEGOCIOS · EXAMEN FINAL</p>
+        <h1>Generador de matriz 2×4 · Control EPP</h1>
+      </div>
+    </div>
+    <div class="mode-switch" role="tablist" aria-label="Modo del generador">
+      <button class="tab-btn active" id="tabBoard" type="button" role="tab" aria-selected="true">
+        2 × 4 · Matriz principal (8 casilleros)
+      </button>
+      <button class="tab-btn" id="tabSingle" type="button" role="tab" aria-selected="false">
+        1 × 1 · Imagen individual
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- MODO PRINCIPAL: MATRIZ 2x4 (8 CASILLEROS) -->
+    <section id="panelBoard" class="panel-grid">
+      <div class="preview-card">
+        <div class="card-head">
+          <div>
+            <p class="eyebrow">ZONA DE EXHIBICIÓN / INSPECCIÓN (2 FILAS × 4 COLUMNAS)</p>
+            <h2>Matriz 2×4 sin etiquetas de clase</h2>
+          </div>
+          <div class="head-tools">
+            <label class="toggle-chip">
+              <input type="checkbox" id="boardGrayscale">
+              <span>Vista HOG (grises)</span>
+            </label>
+            <button class="btn btn-outline btn-capture" id="captureModeBtn" type="button">▣ Modo captura</button>
+            <button class="btn btn-outline btn-capture-exit" id="captureExitBtn" type="button">✕ Salir de captura</button>
+            <span class="badge-info" id="boardScenarioLabel">Equilibrado (2 por clase)</span>
+          </div>
+        </div>
+
+        <div class="board-stage">
+          <div class="board-frame">
+            <div class="board-grid" id="boardGrid" aria-label="Matriz de dos filas y cuatro columnas"></div>
+          </div>
+        </div>
+
+        <p class="hint">
+          Haz clic en cualquier casillero (<code>01–08</code>) para editarlo. El PNG exportado <strong>no incluye números ni nombres de clase</strong>; el archivo JSON guarda la distribución real de los 8 casilleros.
+        </p>
+
+        <div class="quick-actions">
+          <button class="btn btn-secondary" id="boardRevarBtn" type="button">🎲 Variar ángulos y posiciones</button>
+          <button class="btn btn-primary" id="boardDownloadPairBtn" type="button">↓ Descargar PNG + JSON</button>
+        </div>
+      </div>
+
+      <aside class="controls-card">
+        <div class="control-group">
+          <h3>1. Casillero seleccionado <span class="slot-pill" id="selectedSlotBadge">—</span></h3>
+          <p class="small-note" id="selectedSlotInfo">Haz clic en un casillero de la matriz 2×4 para asignarle un EPP o re-variarlo.</p>
+          <div class="field-grid-2">
+            <div class="field-row">
+              <label for="boardClassSelect">Objeto (4 clases)</label>
+              <select id="boardClassSelect" disabled>
+                <option value="casco">Casco (casco)</option>
+                <option value="chaleco">Chaleco (chaleco)</option>
+                <option value="guante">Guante (guante)</option>
+                <option value="bota">Bota (bota)</option>
+                <option value="empty">Vacío (solo demo)</option>
+              </select>
+            </div>
+            <div class="field-row">
+              <label>&nbsp;</label>
+              <button class="btn btn-outline" id="boardApplySlotBtn" type="button" disabled>Aplicar cambio</button>
+            </div>
+          </div>
+          <button class="btn btn-outline btn-full" id="boardVariateSlotBtn" type="button" disabled>↻ Nueva variación en este casillero</button>
+        </div>
+
+        <div class="control-group">
+          <h3>2. Escenarios de la matriz 2×4</h3>
+          <div class="field-row">
+            <label for="boardScenarioSelect">Escenario</label>
+            <select id="boardScenarioSelect">
+              <option value="equilibrado">Equilibrado (2 por clase · 8/8)</option>
+              <option value="predominio">Predominio cascos/chalecos (8/8)</option>
+              <option value="faltante_clase">Faltante de guantes (0 guantes · 8/8)</option>
+              <option value="aleatorio_4">Aleatorio (solo 4 clases · 8/8)</option>
+              <option value="demo_vacios">Con casilleros vacíos (solo demo)</option>
+            </select>
+          </div>
+          <button class="btn btn-secondary btn-full" id="boardScenarioBtn" type="button">Generar escenario 2×4</button>
+        </div>
+
+        <div class="control-group">
+          <h3>3. Resumen real del tablero</h3>
+          <div id="boardSummary" class="summary-list"></div>
+          <p class="kit-alert" id="kitAlert"></p>
+        </div>
+
+        <div class="control-group batch-box">
+          <h3>4. Lote completo para entrenar/probar (.zip)</h3>
+          <p class="small-note">
+            Genera tableros <code>2×4</code> distintos para <code>train</code> y <code>test</code> (PNG + JSON emparejados) con las 4 clases listas para recortar con OpenCV.
+          </p>
+          <div class="field-grid-2">
+            <div class="field-row">
+              <label for="batchTrainBoards">Tableros train</label>
+              <input id="batchTrainBoards" type="number" min="2" max="15" value="4">
+            </div>
+            <div class="field-row">
+              <label for="batchTestBoards">Tableros test</label>
+              <input id="batchTestBoards" type="number" min="1" max="10" value="2">
+            </div>
+          </div>
+          <button class="btn btn-primary btn-full" id="boardZipBtn" type="button">
+            📦 Descargar lote 2×4 (.zip)
+          </button>
+          <div class="export-pair">
+            <button class="btn btn-outline" id="boardPngBtn" type="button">Solo PNG</button>
+            <button class="btn btn-outline" id="boardJsonBtn" type="button">Solo JSON</button>
+          </div>
+          <p class="status-text" id="boardStatus" role="status" aria-live="polite"></p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- MODO SECUNDARIO: 1x1 INDIVIDUAL -->
+    <section id="panelSingle" class="panel-grid hidden">
+      <div class="preview-card">
+        <div class="card-head">
+          <div>
+            <p class="eyebrow">MODO AUXILIAR · LIENZO INDIVIDUAL (240 × 240 PX)</p>
+            <h2>Imagen suelta sin etiquetas</h2>
+          </div>
+          <label class="toggle-chip">
+            <input type="checkbox" id="grayscalePreview">
+            <span>Vista HOG (grises)</span>
+          </label>
+        </div>
+
+        <div class="canvas-stage">
+          <canvas id="singleCanvas" width="240" height="240"></canvas>
+        </div>
+
+        <p class="hint">
+          Útil para generar imágenes sueltas de prueba rápida por clase.
+        </p>
+
+        <div class="quick-actions">
+          <button class="btn btn-secondary" id="randomizeOneBtn" type="button">🎲 Variación aleatoria</button>
+          <button class="btn btn-primary" id="downloadOneBtn" type="button">↓ Descargar PNG actual</button>
+        </div>
+      </div>
+
+      <aside class="controls-card">
+        <div class="control-group">
+          <h3>Clase y partición</h3>
+          <div class="field-grid-2">
+            <div class="field-row">
+              <label for="classSelect">Clase de EPP</label>
+              <select id="classSelect">
+                <option value="casco">Casco (casco)</option>
+                <option value="chaleco">Chaleco (chaleco)</option>
+                <option value="guante">Guante (guante)</option>
+                <option value="bota">Bota (bota)</option>
+              </select>
+            </div>
+            <div class="field-row">
+              <label for="splitSelect">Partición</label>
+              <select id="splitSelect">
+                <option value="train">train</option>
+                <option value="test">test</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <h3>Atributos de variación</h3>
+          <div class="slider-row">
+            <label for="posXRange">Posición X <span id="posXVal">0 px</span></label>
+            <input id="posXRange" type="range" min="-28" max="28" value="0">
+          </div>
+          <div class="slider-row">
+            <label for="posYRange">Posición Y <span id="posYVal">0 px</span></label>
+            <input id="posYRange" type="range" min="-26" max="26" value="0">
+          </div>
+          <div class="slider-row">
+            <label for="scaleRange">Tamaño <span id="scaleVal">100%</span></label>
+            <input id="scaleRange" type="range" min="72" max="112" value="100">
+          </div>
+          <div class="slider-row">
+            <label for="angleRange">Orientación <span id="angleVal">0°</span></label>
+            <input id="angleRange" type="range" min="-30" max="30" value="0">
+          </div>
+          <div class="field-grid-2">
+            <div class="field-row">
+              <label for="variantSelect">Apariencia</label>
+              <select id="variantSelect">
+                <option value="0">Variante A</option>
+                <option value="1">Variante B</option>
+                <option value="2">Variante C</option>
+              </select>
+            </div>
+            <div class="field-row">
+              <label for="bgSelect">Fondo / luz</label>
+              <select id="bgSelect">
+                <option value="0">Claro neutro</option>
+                <option value="1">Gris suave</option>
+                <option value="2">Cálido taller</option>
+                <option value="3">Contraste medio</option>
+              </select>
+            </div>
+          </div>
+          <label class="checkbox-row">
+            <input type="checkbox" id="flipCheck">
+            <span>Voltear horizontalmente</span>
+          </label>
+          <p class="status-text" id="singleStatus" role="status" aria-live="polite"></p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

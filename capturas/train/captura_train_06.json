@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "exported_at": "2026-12-01T21:48:51.085Z",
+  "scenario": {
+    "id": "predominio",
+    "name": "Predominio cascos/chalecos"
+  },
+  "grid": {
+    "rows": 2,
+    "columns": 4,
+    "total_slots": 8,
+    "image_width": 960,
+    "image_height": 520,
+    "start_x": 36,
+    "start_y": 42,
+    "cell_width": 210,
+    "cell_height": 210,
+    "gap": 16
+  },
+  "classes": [
+    {
+      "id": "casco",
+      "label": "Casco"
+    },
+    {
+      "id": "chaleco",
+      "label": "Chaleco"
+    },
+    {
+      "id": "guante",
+      "label": "Guante"
+    },
+    {
+      "id": "bota",
+      "label": "Bota"
+    }
+  ],
+  "slots": [
+    {
+      "slot": 1,
+      "row": 1,
+      "column": 1,
+      "occupied": true,
+      "class_id": "chaleco"
+    },
+    {
+      "slot": 2,
+      "row": 1,
+      "column": 2,
+      "occupied": true,
+      "class_id": "casco"
+    },
+    {
+      "slot": 3,
+      "row": 1,
+      "column": 3,
+      "occupied": true,
+      "class_id": "chaleco"
+    },
+    {
+      "slot": 4,
+      "row": 1,
+      "column": 4,
+      "occupied": true,
+      "class_id": "guante"
+    },
+    {
+      "slot": 5,
+      "row": 2,
+      "column": 1,
+      "occupied": true,
+      "class_id": "chaleco"
+    },
+    {
+      "slot": 6,
+      "row": 2,
+      "column": 2,
+      "occupied": true,
+      "class_id": "bota"
+    },
+    {
+      "slot": 7,
+      "row": 2,
+      "column": 3,
+      "occupied": true,
+      "class_id": "casco"
+    },
+    {
+      "slot": 8,
+      "row": 2,
+      "column": 4,
+      "occupied": true,
+      "class_id": "casco"
+    }
+  ],
+  "summary": {
+    "counts": {
+      "casco": 3,
+      "chaleco": 3,
+      "guante": 1,
+      "bota": 1,
+      "empty": 0
+    }
+  }
+}
