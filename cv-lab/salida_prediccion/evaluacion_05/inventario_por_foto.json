@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-12-01 18:20:54",
+  "boards_count": 1,
+  "boards": [
+    {
+      "capture_id": "prueba4",
+      "annotated_image": "prueba4_predicho.png",
+      "counts": {
+        "empty": 3,
+        "casco": 2,
+        "chaleco": 2,
+        "bota": 1
+      },
+      "missing_classes": [
+        "Guante"
+      ],
+      "coverage": "3/4"
+    }
+  ]
+}

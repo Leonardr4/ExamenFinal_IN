@@ -1,0 +1,49 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informe · evaluacion_06</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;background:#f4f7f5;color:#17241e;margin:0;padding:24px}
+main{max-width:1140px;margin:auto}
+.eyebrow{color:#1b5e43;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.top-links{margin-bottom:10px;font-size:13px}
+.top-links a{color:#1b5e43;font-weight:700;text-decoration:none}
+h1{margin:4px 0 8px}
+.muted,.sub{color:#5d6e65;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:18px 0}
+.card,section{background:#fff;border:1px solid #d6e0da;border-radius:12px;padding:18px}
+.card .label{font-size:12px;font-weight:700;color:#5d6e65}
+.card .value{font-size:30px;font-weight:800;color:#1b5e43;margin-top:4px}
+section{margin-top:16px;overflow-x:auto}
+.board-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.board-card{border:1px solid #d6e0da;border-radius:10px;padding:12px;background:#fbfcfb}
+.board-card h3{margin:0 0 8px;font-size:15px}
+.board-card img{width:100%;border-radius:8px;display:block}
+.counts{font-size:13px;margin:10px 0 6px}
+.pill,.tag{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.ok{background:#e6f2ec;color:#185139}
+.warn{background:#fdf3e6;color:#8f4f0e}
+.muted-tag{background:#eef2f0;color:#52615a}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid #e1e9e4;padding:8px 10px;text-align:center;vertical-align:middle}
+th:first-child,td:first-child{text-align:left}
+.mini{width:48px;height:48px;object-fit:contain;border-radius:6px;border:1px solid #dce5df;background:#f4f7f5}
+.err-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.err{border:1px solid #d6e0da;border-radius:10px;padding:8px;text-align:center}
+.err img{width:100%;height:120px;object-fit:contain;background:#f2f5f3}
+</style></head><body><main>
+<div class="top-links"><a href="../index.html">← Volver al índice de evaluaciones</a></div>
+<div class="eyebrow">Control EPP · Visión por computadora (HOG + SVM)</div>
+<h1>Informe de predicción · evaluacion_06</h1>
+<p class="muted">Generado el 01/12/2026 18:22:03</p>
+<div class="cards"><div class='card'><div class='label'>Tableros 2×4</div><div class='value'>1</div><div class='sub'>Procesados</div></div><div class='card'><div class='label'>Casilleros clasificados</div><div class='value'>8</div><div class='sub'>Sin JSON de referencia</div></div></div>
+<section>
+  <h2>1. Tablero(s) 2×4 clasificado(s) y lectura de negocio</h2>
+  <div class="board-grid"><article class='board-card'><h3>prueba5</h3><a href='prueba5_predicho.png' target='_blank'><img src='prueba5_predicho.png' alt='prueba5'></a><p class='counts'><b>Bota:</b> 3 · <b>Casco:</b> 1 · <b>Chaleco:</b> 1 · <b>Guante:</b> 0 · <b>Vacío:</b> 3</p><div class='pill warn'>Faltantes: Guante</div><div class='sub'>Sin JSON de referencia (solo predicción)</div></article></div>
+</section>
+<section>
+  <h2>2. Detalle casillero por casillero</h2>
+  <table><thead><tr><th>Recorte</th><th>Captura</th><th>Posición</th><th>Predicción</th><th>Real (JSON)</th><th>Estado</th></tr></thead>
+  <tbody><tr><td><img class='mini' src='recortes_predichos/prueba5_slot_01.png' alt='recorte'></td><td>prueba5</td><td>Casillero 01 (F1-C1)</td><td><strong>Vacío</strong></td><td>—</td><td><span class='tag muted-tag'>Sin referencia</span></td></tr><tr><td><img class='mini' src='recortes_predichos/prueba5_slot_02.png' alt='recorte'></td><td>prueba5</td><td>Casillero 02 (F1-C2)</td><td><strong>Chaleco</strong></td><td>—</td><td><span class='tag muted-tag'>Sin referencia</span></td></tr><tr><td><img class='mini' src='recortes_predichos/prueba5_slot_03.png' alt='recorte'></td><td>prueba5</td><td>Casillero 03 (F1-C3)</td><td><strong>Bota</strong></td><td>—</td><td><span class='tag muted-tag'>Sin referencia</span></td></tr><tr><td><img class='mini' src='recortes_predichos/prueba5_slot_04.png' alt='recorte'></td><td>prueba5</td><td>Casillero 04 (F1-C4)</td><td><strong>Vacío</strong></td><td>—</td><td><span class='tag muted-tag'>Sin referencia</span></td></tr><tr><td><img class='mini' src='recortes_predichos/prueba5_slot_05.png' alt='recorte'></td><td>prueba5</td><td>Casillero 05 (F2-C1)</td><td><strong>Vacío</strong></td><td>—</td><td><span class='tag muted-tag'>Sin referencia</span></td></tr><tr><td><img class='mini' src='recortes_predichos/prueba5_slot_06.png' alt='recorte'></td><td>prueba5</td><td>Casillero 06 (F2-C2)</td><td><strong>Bota</strong></td><td>—</td><td><span class='tag muted-tag'>Sin referencia</span></td></tr><tr><td><img class='mini' src='recortes_predichos/prueba5_slot_07.png' alt='recorte'></td><td>prueba5</td><td>Casillero 07 (F2-C3)</td><td><strong>Casco</strong></td><td>—</td><td><span class='tag muted-tag'>Sin referencia</span></td></tr><tr><td><img class='mini' src='recortes_predichos/prueba5_slot_08.png' alt='recorte'></td><td>prueba5</td><td>Casillero 08 (F2-C4)</td><td><strong>Bota</strong></td><td>—</td><td><span class='tag muted-tag'>Sin referencia</span></td></tr></tbody></table>
+</section>
+<section><h2>3. Evaluación contra referencia</h2><p class='muted'>No se incluyó JSON para esta prueba; se muestra el detalle visual y conteo de negocio.</p></section>
+</main></body></html>
